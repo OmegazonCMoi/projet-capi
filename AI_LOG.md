@@ -1,30 +1,31 @@
-# AI_LOG.md : journal d'usage de l'IA
+# AI_LOG.md
 
-> À placer à la racine du dépôt. À remplir **au fil de l'eau**, pas en fin de projet. Une entrée par tâche (pas par message), en 5 lignes.
-> Rappel : l'IA est autorisée pour le **code de production** et la **configuration d'outils** uniquement. Qui a fait la demande, les fichiers touchés et les commits se retrouvent dans l'historique Git : ne les recopiez pas.
+Une entrée par tâche. Quatre points seulement — l'historique Git donne le reste.
 
-## Outils utilisés (à remplir une fois)
-
-| Outil | Modèle (si connu) | Mode (autocomplétion, chat, agent) |
+| Outil | Modèle | Mode |
 |---|---|---|
-| | | |
+| Cursor | Composer | agent |
 
-Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <oui : chemin / non>
+Instructions agent versionnées : `AGENTS.md`
 
 ## Entrées
 
-### AAAA-MM-JJ : <tâche en une ligne> (US-xx)
+### 2026-11-02 — Interface joueurs (style Uber)
 
-- **Demande (résumé fidèle)** : <ce que vous avez demandé, avec le contexte fourni : fichiers, tests...>
-- **Résultat** : <accepté tel quel / modifié / rejeté>
-- **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
-- **Ce que nous avons changé ou rejeté, et pourquoi** :
+- **Demande** : interface simple style Uber pour ajouter des joueurs et saisir leur nom.
+- **Résultat** : modifié (UI reprise ensuite).
+- **Vérifié** : lecture de la page / styles / R1 ; pas de test UI.
+- **Changé / rejeté** : formulaire + liste en état local ; thème noir/vert. Pas de votes ni persistance.
 
-### AAAA-MM-JJ : ...
+### 2026-11-02 — Refonte UI puis Minimalist Components
 
-## Bilan (à compléter en séance 4, 3 lignes)
+- **Demande** : UI jugée horrible → refaire, puis s'aligner sur https://minimalist-components.vercel.app/
+- **Résultat** : modifié (tailles ajustées après coup : trop gros → trop petit → `md`).
+- **Vérifié** : docs CLI Minimalist ; build.
+- **Changé / rejeté** : kit Button/Input ; style Uber custom abandonné ; centrage vertical gardé.
 
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+## Bilan (séance 4)
 
+- Nombre d'entrées / rejetées ou corrigées :
+- Temps gagné grâce à l'IA :
+- Temps perdu à cause de l'IA :
