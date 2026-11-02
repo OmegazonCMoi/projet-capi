@@ -3,10 +3,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { parseBacklog, type Backlog } from "@/lib/backlog";
 
 export default function Home() {
   const [name, setName] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
+  const [backlog, setBacklog] = useState<Backlog | null>(null);
+  const [error, setError] = useState("");
 
   function addPlayer(e: React.FormEvent) {
     e.preventDefault();
@@ -14,6 +17,27 @@ export default function Home() {
     if (!n) return;
     setPlayers([...players, n]);
     setName("");
+  }
+
+  async function loadBacklog(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) {
+      setBacklog(null);
+      setError("Fichier absent : choisissez un fichier JSON de backlog.");
+      return;
+    }
+    try {
+      setBacklog(parseBacklog(await file.text()));
+      setError("");
+    } catch (err) {
+      setBacklog(null);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger le backlog.",
+      );
+    }
   }
 
   return (
@@ -52,6 +76,31 @@ export default function Home() {
           </li>
         ))}
       </ul>
+
+      <div className="space-y-3">
+        <label className="block text-xs font-medium text-zinc-400">
+          Backlog JSON
+          <input
+            type="file"
+            accept=".json,application/json"
+            onChange={loadBacklog}
+            className="mt-1.5 block w-full text-sm text-zinc-300 file:mr-3 file:rounded-2xl file:border-0 file:bg-zinc-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-900"
+          />
+        </label>
+        {error ? <p className="text-sm text-[#f87171]">{error}</p> : null}
+        {backlog ? (
+          <div className="space-y-2 text-sm">
+            <p className="font-medium">{backlog.projet}</p>
+            <ul className="space-y-1 text-zinc-300">
+              {backlog.fonctionnalites.map((f) => (
+                <li key={f.id}>
+                  {f.id} — {f.titre}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
     </main>
   );
 }
