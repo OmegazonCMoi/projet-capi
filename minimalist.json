@@ -1,0 +1,9 @@
+{
+  "componentsDir": "components/ui",
+  "libDir": "lib",
+  "aliases": {
+    "components": "@/components/ui",
+    "lib": "@/lib"
+  },
+  "typescript": true
+}
