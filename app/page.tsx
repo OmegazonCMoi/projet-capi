@@ -4,15 +4,87 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { parseBacklog, type Backlog } from "@/lib/backlog";
+import {
+  CARTES,
+  createRound,
+  currentPlayer,
+  selectCard,
+  type Carte,
+  type VoteRound,
+} from "@/lib/vote";
+
+const BADGE_COLORS = [
+  { bg: "#3b82f6", fg: "#93c5fd" },
+  { bg: "#22c55e", fg: "#86efac" },
+  { bg: "#f59e0b", fg: "#fcd34d" },
+  { bg: "#ef4444", fg: "#fca5a5" },
+  { bg: "#8b5cf6", fg: "#c4b5fd" },
+  { bg: "#06b6d4", fg: "#67e8f9" },
+  { bg: "#ec4899", fg: "#f9a8d4" },
+  { bg: "#64748b", fg: "#e2e8f0" },
+];
+
+function colorFor(name: string) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h + name.charCodeAt(i) * 17) % 997;
+  return BADGE_COLORS[h % BADGE_COLORS.length];
+}
+
+function withAlpha(hex: string, alpha: number) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+function PlayingCard({
+  value,
+  onClick,
+  size = "md",
+}: {
+  value: string;
+  onClick?: () => void;
+  size?: "sm" | "md";
+}) {
+  const box =
+    size === "sm"
+      ? "h-20 w-[3.4rem] text-[11px]"
+      : "h-28 w-[4.6rem] text-xs sm:h-32 sm:w-[5.2rem] sm:text-sm";
+  const center = size === "sm" ? "text-lg" : "text-2xl sm:text-3xl";
+  const Tag = onClick ? "button" : "div";
+  return (
+    <Tag
+      type={onClick ? "button" : undefined}
+      onClick={onClick}
+      aria-label={onClick ? `Carte ${value}` : undefined}
+      className={`relative shrink-0 rounded-xl border border-zinc-300/80 bg-[#fffdf8] font-semibold text-zinc-900 shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_20px_rgba(0,0,0,0.12)] ${box} ${onClick ? "transition hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.16)] active:translate-y-0" : ""}`}
+    >
+      <span className="absolute top-1.5 left-2 leading-none">{value}</span>
+      <span
+        className={`flex h-full items-center justify-center font-bold ${center}`}
+      >
+        {value}
+      </span>
+      <span className="absolute right-2 bottom-1.5 rotate-180 leading-none">
+        {value}
+      </span>
+    </Tag>
+  );
+}
 
 export default function Home() {
   const [name, setName] = useState("");
   const [players, setPlayers] = useState<string[]>([]);
   const [backlog, setBacklog] = useState<Backlog | null>(null);
   const [error, setError] = useState("");
+  const [featureIndex, setFeatureIndex] = useState(0);
+  const [round, setRound] = useState<VoteRound | null>(null);
+
+  const ready = players.length > 0 && backlog !== null;
+  const feature = backlog?.fonctionnalites[featureIndex] ?? null;
+  const turn = round ? currentPlayer(round) : null;
 
   function addPlayer(e: React.FormEvent) {
     e.preventDefault();
+    if (round) return;
     const n = name.trim();
     if (!n) return;
     setPlayers([...players, n]);
@@ -30,6 +102,8 @@ export default function Home() {
     try {
       setBacklog(parseBacklog(await file.text()));
       setError("");
+      setFeatureIndex(0);
+      setRound(null);
     } catch (err) {
       setBacklog(null);
       setError(
@@ -40,67 +114,153 @@ export default function Home() {
     }
   }
 
+  function startVote() {
+    setRound(createRound(players.length));
+  }
+
+  function vote(carte: Carte) {
+    setRound((r) => (r ? selectCard(r, carte) : r));
+  }
+
+  function nextFeature() {
+    if (!backlog) return;
+    const next = featureIndex + 1;
+    if (next >= backlog.fonctionnalites.length) {
+      setRound(null);
+      return;
+    }
+    setFeatureIndex(next);
+    setRound(createRound(players.length));
+  }
+
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-6 py-8">
-      <h1 className="text-xl font-medium tracking-tight">Planning Poker</h1>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 px-6 py-8">
+      {!ready ? (
+        <>
+          <h1 className="text-xl font-medium tracking-tight">Planning Poker</h1>
 
-      <form onSubmit={addPlayer} className="flex items-end gap-2">
-        <div className="min-w-0 flex-1 [&_>div]:max-w-none">
-          <Input
-            label="Joueur"
-            placeholder="Nom"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            border
-            className="max-w-none"
-          />
-        </div>
-        <Button type="submit" disabled={!name.trim()}>
-          Ajouter
-        </Button>
-      </form>
-
-      <ul className="space-y-2 text-sm">
-        {players.map((p, i) => (
-          <li key={i} className="flex items-center justify-between gap-2">
-            <span>{p}</span>
-            <Button
-              type="button"
-              variant="ghost"
-              style="secondary"
-              size="sm"
-              onClick={() => setPlayers(players.filter((_, j) => j !== i))}
-            >
-              Retirer
+          <form onSubmit={addPlayer} className="flex max-w-md items-end gap-2">
+            <div className="min-w-0 flex-1 [&_>div]:max-w-none">
+              <Input
+                label="Joueur"
+                placeholder="Nom"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                border
+                className="max-w-none"
+              />
+            </div>
+            <Button type="submit" disabled={!name.trim()}>
+              Ajouter
             </Button>
-          </li>
-        ))}
-      </ul>
+          </form>
 
-      <div className="space-y-3">
-        <label className="block text-xs font-medium text-zinc-400">
-          Backlog JSON
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={loadBacklog}
-            className="mt-1.5 block w-full text-sm text-zinc-300 file:mr-3 file:rounded-2xl file:border-0 file:bg-zinc-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-900"
-          />
-        </label>
-        {error ? <p className="text-sm text-[#f87171]">{error}</p> : null}
-        {backlog ? (
-          <div className="space-y-2 text-sm">
-            <p className="font-medium">{backlog.projet}</p>
-            <ul className="space-y-1 text-zinc-300">
-              {backlog.fonctionnalites.map((f) => (
-                <li key={f.id}>
-                  {f.id} — {f.titre}
-                </li>
-              ))}
-            </ul>
+          <ul className="max-w-md space-y-2 text-sm">
+            {players.map((p, i) => (
+              <li key={i} className="flex items-center justify-between gap-2">
+                <span>{p}</span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  style="secondary"
+                  size="sm"
+                  onClick={() => setPlayers(players.filter((_, j) => j !== i))}
+                >
+                  Retirer
+                </Button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="max-w-md space-y-3">
+            <label className="block text-xs font-medium text-zinc-400">
+              Backlog JSON
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={loadBacklog}
+                className="mt-1.5 block w-full text-sm text-zinc-300 file:mr-3 file:rounded-2xl file:border-0 file:bg-zinc-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-900"
+              />
+            </label>
+            {error ? <p className="text-sm text-[#f87171]">{error}</p> : null}
           </div>
-        ) : null}
-      </div>
+        </>
+      ) : null}
+
+      {ready && feature ? (
+        <section className="space-y-8">
+          <div className="flex flex-wrap items-center gap-2">
+            {players.map((p, i) => {
+              const c = colorFor(p);
+              return (
+                <span
+                  key={`${p}-${i}`}
+                  className={`rounded-full px-3 py-1 text-sm font-medium ${turn === i ? "font-semibold" : ""}`}
+                  style={{ background: withAlpha(c.bg, 0.3), color: c.fg }}
+                >
+                  {p}
+                </span>
+              );
+            })}
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-xs text-zinc-400">
+              {backlog.projet} · {featureIndex + 1}/
+              {backlog.fonctionnalites.length}
+            </p>
+            <p className="text-lg font-medium tracking-tight">
+              {feature.id} — {feature.titre}
+            </p>
+          </div>
+
+          {!round ? (
+            <Button type="button" onClick={startVote}>
+              Lancer le vote
+            </Button>
+          ) : null}
+
+          {round && !round.revealed && turn !== null ? (
+            <div className="space-y-4">
+              <p className="text-sm text-zinc-500" aria-live="polite">
+                À <span className="font-bold text-white">{players[turn]}</span> de voter
+              </p>
+              <div
+                className="flex flex-wrap justify-center gap-3 sm:gap-4"
+                role="group"
+                aria-label={`Cartes pour ${players[turn]}`}
+              >
+                {CARTES.map((c) => (
+                  <PlayingCard key={c} value={c} onClick={() => vote(c)} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {round?.revealed ? (
+            <div className="space-y-5" aria-live="polite">
+              <p className="text-sm font-medium">Résultats</p>
+              <ul className="flex flex-wrap justify-center gap-6">
+                {players.map((p, i) => (
+                  <li key={`${p}-${i}`} className="flex flex-col items-center gap-2">
+                    <span className="font-bold text-white">
+                      {p}
+                    </span>
+                    <PlayingCard value={round.votes[i] ?? "?"} size="sm" />
+                  </li>
+                ))}
+              </ul>
+              {featureIndex + 1 < backlog.fonctionnalites.length ? (
+                <Button type="button" onClick={nextFeature}>
+                  Fonctionnalité suivante
+                </Button>
+              ) : (
+                <p className="text-sm text-zinc-400">Backlog terminé.</p>
+              )}
+            </div>
+          ) : null}
+        </section>
+      ) : null}
     </main>
   );
 }

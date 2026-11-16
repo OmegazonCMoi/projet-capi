@@ -31,6 +31,20 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture de `parseBacklog` + branchement UI ; exemple `exemples/backlog-bibliotheque.json`.
 - **Changé / rejeté** : `lib/backlog.ts` + input fichier sur la page ; messages d'erreur sans plantage. Pas de collage texte.
 
+### 2026-11-05 — Votes (US-05)
+
+- **Demande** : sélectionner une carte par joueur, révéler les résultats quand tout le monde a voté ; logique hors UI.
+- **Résultat** : accepté.
+- **Vérifié** : lecture UI et test en local ; pas de test.
+- **Changé / rejeté** : `lib/vote.ts` + section vote dans `page.tsx`. Pas de règles de validation, export ni café.
+
+### 2026-11-05 — UI session (badges + cartes)
+
+- **Demande** : cacher le setup une fois prêt ; badges pastel en ligne ; vraies cartes de jeu.
+- **Résultat** : accepté.
+- **Vérifié** : lecture UI ; pas de test visuel.
+- **Changé / rejeté** : setup masqué si `ready` ; pastels stables par nom ; `PlayingCard` CSS. Pas de lib externe.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
