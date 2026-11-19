@@ -45,6 +45,13 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture UI ; pas de test visuel.
 - **Changé / rejeté** : setup masqué si `ready` ; pastels stables par nom ; `PlayingCard` CSS. Pas de lib externe.
 
+### 2026-11-19 — Moteur de règles + branchement (US-06, US-07)
+
+- **Demande** : implémenter `evaluateVotes` avec `tests/rule.test.ts` comme spécification, puis le brancher après la révélation (validée ou nouveau tour, 1er tour à l'unanimité).
+- **Résultat** : accepté.
+- **Vérifié** : 6/6 tests verts sans modifier les tests ; `tsc` + `eslint` OK ; CI de la PR.
+- **Changé / rejeté** : règles = table `RULES` (une fonction par règle) ; tri médiane selon l'ordre des cartes ; sélecteur de règle + compteur de tour dans `page.tsx`. Ajouter une règle = ajouter une entrée dans `RULES`, sans modifier `strict` ni `median`.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
