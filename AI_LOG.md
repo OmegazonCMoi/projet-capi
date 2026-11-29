@@ -52,6 +52,13 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : 6/6 tests verts sans modifier les tests ; `tsc` + `eslint` OK ; CI de la PR.
 - **Changé / rejeté** : règles = table `RULES` (une fonction par règle) ; tri médiane selon l'ordre des cartes ; sélecteur de règle + compteur de tour dans `page.tsx`. Ajouter une règle = ajouter une entrée dans `RULES`, sans modifier `strict` ni `median`.
 
+### 2026-11-29 — Export backlog JSON (US-06a)
+
+- **Demande** : télécharger le backlog estimé en JSON en fin de partie.
+- **Résultat** : accepté.
+- **Vérifié** : `tests/backlog.test.ts` ; `tsc --noEmit`.
+- **Changé / rejeté** : `buildEstimatedBacklog` + bouton fin de partie. Pas de sauvegarde café / reprise.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :

@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { parseBacklog, type Backlog } from "@/lib/backlog";
+import {
+  buildEstimatedBacklog,
+  parseBacklog,
+  type Backlog,
+} from "@/lib/backlog";
 import { evaluateVotes, RULE_NAMES, type Rule } from "@/lib/rules";
 import {
   CARTES,
@@ -80,6 +84,7 @@ export default function Home() {
   const [round, setRound] = useState<VoteRound | null>(null);
   const [rule, setRule] = useState<Rule>("median");
   const [tour, setTour] = useState(1);
+  const [estimates, setEstimates] = useState<Record<string, string>>({});
 
   const ready = players.length > 0 && backlog !== null;
   const feature = backlog?.fonctionnalites[featureIndex] ?? null;
@@ -87,6 +92,10 @@ export default function Home() {
   const result = round?.revealed
     ? evaluateVotes(round.votes.filter((v) => v !== null), rule, tour)
     : null;
+  const done =
+    !!backlog &&
+    featureIndex === backlog.fonctionnalites.length - 1 &&
+    result?.status === "validated";
 
   function addPlayer(e: React.FormEvent) {
     e.preventDefault();
@@ -110,6 +119,7 @@ export default function Home() {
       setError("");
       setFeatureIndex(0);
       setRound(null);
+      setEstimates({});
     } catch (err) {
       setBacklog(null);
       setError(
@@ -134,9 +144,17 @@ export default function Home() {
     setRound((r) => (r ? selectCard(r, carte) : r));
   }
 
+  function withCurrentEstimate() {
+    if (!feature || result?.status !== "validated" || !result.value) {
+      return estimates;
+    }
+    return { ...estimates, [feature.id]: result.value };
+  }
+
   function nextFeature() {
     if (!backlog) return;
     const next = featureIndex + 1;
+    setEstimates(withCurrentEstimate());
     if (next >= backlog.fonctionnalites.length) {
       setRound(null);
       return;
@@ -144,6 +162,20 @@ export default function Home() {
     setFeatureIndex(next);
     setTour(1);
     setRound(createRound(players.length));
+  }
+
+  function downloadEstimatedBacklog() {
+    if (!backlog) return;
+    const data = buildEstimatedBacklog(backlog, withCurrentEstimate());
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${backlog.projet.replace(/\s+/g, "-").toLowerCase()}-estime.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -291,12 +323,17 @@ export default function Home() {
                     Estimation validée :{" "}
                     <span className="font-bold text-white">{result?.value}</span>
                   </p>
-                  {featureIndex + 1 < backlog.fonctionnalites.length ? (
+                  {done ? (
+                    <>
+                      <p className="text-sm text-zinc-400">Backlog terminé.</p>
+                      <Button type="button" onClick={downloadEstimatedBacklog}>
+                        Télécharger le backlog JSON
+                      </Button>
+                    </>
+                  ) : (
                     <Button type="button" onClick={nextFeature}>
                       Fonctionnalité suivante
                     </Button>
-                  ) : (
-                    <p className="text-sm text-zinc-400">Backlog terminé.</p>
                   )}
                 </>
               )}
