@@ -49,4 +49,22 @@ describe("Moteur de règles", () => {
 
     expect(result()).toEqual({ status: "revote", value: null });
   });
+
+  it("test_majority_absolue_validee", () => {
+    const votes = ["5", "5", "8"];
+
+    expect(evaluateVotes(votes, "majority", 2)).toEqual({
+      status: "validated",
+      value: "5",
+    });
+  });
+
+  it("test_majority_absolue_revote", () => {
+    const votes = ["5", "5", "8", "8"];
+
+    expect(evaluateVotes(votes, "majority", 2)).toEqual({
+      status: "revote",
+      value: null,
+    });
+  });
 });

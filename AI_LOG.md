@@ -59,6 +59,13 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : `tests/backlog.test.ts` ; `tsc --noEmit`.
 - **Changé / rejeté** : `buildEstimatedBacklog` + bouton fin de partie. Pas de sauvegarde café / reprise.
 
+### 2026-11-29 — Règle majorité absolue
+
+- **Demande** : ajouter une 3e règle « majorité absolue ».
+- **Résultat** : accepté.
+- **Vérifié** : `npm test -- tests/rule.test.ts`.
+- **Changé / rejeté** : entrée `majority` dans `RULES` (> 50 %). `strict` / `median` inchangés ; sélecteur via `RULE_NAMES`.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :

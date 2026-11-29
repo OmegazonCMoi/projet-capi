@@ -20,6 +20,16 @@ const RULES = {
     const sorted = [...votes].sort((a, b) => rank(a) - rank(b));
     return { status: "validated", value: sorted[Math.floor(sorted.length / 2)] };
   },
+  // > 50 % des votes sur la même valeur.
+  majority: (votes: string[]): RuleResult => {
+    const counts = new Map<string, number>();
+    for (const v of votes) counts.set(v, (counts.get(v) ?? 0) + 1);
+    const need = votes.length / 2;
+    for (const [v, n] of counts) {
+      if (n > need) return { status: "validated", value: v };
+    }
+    return REVOTE;
+  },
 };
 
 export type Rule = keyof typeof RULES;
