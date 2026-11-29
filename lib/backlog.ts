@@ -5,6 +5,24 @@ export type Backlog = {
   fonctionnalites: Fonctionnalite[];
 };
 
+export type BacklogEstime = {
+  projet: string;
+  fonctionnalites: (Fonctionnalite & { estimation: string })[];
+};
+
+export function buildEstimatedBacklog(
+  backlog: Backlog,
+  estimates: Record<string, string>,
+): BacklogEstime {
+  return {
+    projet: backlog.projet,
+    fonctionnalites: backlog.fonctionnalites.map((f) => ({
+      ...f,
+      estimation: estimates[f.id] ?? "",
+    })),
+  };
+}
+
 export function parseBacklog(raw: string): Backlog {
   let data: unknown;
   try {

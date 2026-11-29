@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { parseBacklog, type Backlog } from "@/lib/backlog";
+import {
+  buildEstimatedBacklog,
+  parseBacklog,
+  type Backlog,
+} from "@/lib/backlog";
+import { evaluateVotes, RULE_NAMES, type Rule } from "@/lib/rules";
 import {
   CARTES,
   createRound,
@@ -77,10 +82,20 @@ export default function Home() {
   const [error, setError] = useState("");
   const [featureIndex, setFeatureIndex] = useState(0);
   const [round, setRound] = useState<VoteRound | null>(null);
+  const [rule, setRule] = useState<Rule>("median");
+  const [tour, setTour] = useState(1);
+  const [estimates, setEstimates] = useState<Record<string, string>>({});
 
   const ready = players.length > 0 && backlog !== null;
   const feature = backlog?.fonctionnalites[featureIndex] ?? null;
   const turn = round ? currentPlayer(round) : null;
+  const result = round?.revealed
+    ? evaluateVotes(round.votes.filter((v) => v !== null), rule, tour)
+    : null;
+  const done =
+    !!backlog &&
+    featureIndex === backlog.fonctionnalites.length - 1 &&
+    result?.status === "validated";
 
   function addPlayer(e: React.FormEvent) {
     e.preventDefault();
@@ -104,6 +119,7 @@ export default function Home() {
       setError("");
       setFeatureIndex(0);
       setRound(null);
+      setEstimates({});
     } catch (err) {
       setBacklog(null);
       setError(
@@ -115,6 +131,12 @@ export default function Home() {
   }
 
   function startVote() {
+    setTour(1);
+    setRound(createRound(players.length));
+  }
+
+  function newTour() {
+    setTour(tour + 1);
     setRound(createRound(players.length));
   }
 
@@ -122,15 +144,38 @@ export default function Home() {
     setRound((r) => (r ? selectCard(r, carte) : r));
   }
 
+  function withCurrentEstimate() {
+    if (!feature || result?.status !== "validated" || !result.value) {
+      return estimates;
+    }
+    return { ...estimates, [feature.id]: result.value };
+  }
+
   function nextFeature() {
     if (!backlog) return;
     const next = featureIndex + 1;
+    setEstimates(withCurrentEstimate());
     if (next >= backlog.fonctionnalites.length) {
       setRound(null);
       return;
     }
     setFeatureIndex(next);
+    setTour(1);
     setRound(createRound(players.length));
+  }
+
+  function downloadEstimatedBacklog() {
+    if (!backlog) return;
+    const data = buildEstimatedBacklog(backlog, withCurrentEstimate());
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${backlog.projet.replace(/\s+/g, "-").toLowerCase()}-estime.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   return (
@@ -184,6 +229,21 @@ export default function Home() {
             </label>
             {error ? <p className="text-sm text-[#f87171]">{error}</p> : null}
           </div>
+
+          <label className="block max-w-md text-xs font-medium text-zinc-400">
+            Règle (à partir du 2e tour)
+            <select
+              value={rule}
+              onChange={(e) => setRule(e.target.value as Rule)}
+              className="mt-1.5 block w-full rounded-2xl bg-zinc-900 px-4 py-2 text-sm text-zinc-100"
+            >
+              {RULE_NAMES.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </label>
         </>
       ) : null}
 
@@ -239,7 +299,7 @@ export default function Home() {
 
           {round?.revealed ? (
             <div className="space-y-5" aria-live="polite">
-              <p className="text-sm font-medium">Résultats</p>
+              <p className="text-sm font-medium">Résultats · tour {tour}</p>
               <ul className="flex flex-wrap justify-center gap-6">
                 {players.map((p, i) => (
                   <li key={`${p}-${i}`} className="flex flex-col items-center gap-2">
@@ -250,12 +310,32 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {featureIndex + 1 < backlog.fonctionnalites.length ? (
-                <Button type="button" onClick={nextFeature}>
-                  Fonctionnalité suivante
-                </Button>
+              {result?.status === "revote" ? (
+                <>
+                  <p className="text-sm text-zinc-400">Pas de consensus.</p>
+                  <Button type="button" onClick={newTour}>
+                    Nouveau tour
+                  </Button>
+                </>
               ) : (
-                <p className="text-sm text-zinc-400">Backlog terminé.</p>
+                <>
+                  <p className="text-sm">
+                    Estimation validée :{" "}
+                    <span className="font-bold text-white">{result?.value}</span>
+                  </p>
+                  {done ? (
+                    <>
+                      <p className="text-sm text-zinc-400">Backlog terminé.</p>
+                      <Button type="button" onClick={downloadEstimatedBacklog}>
+                        Télécharger le backlog JSON
+                      </Button>
+                    </>
+                  ) : (
+                    <Button type="button" onClick={nextFeature}>
+                      Fonctionnalité suivante
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           ) : null}
