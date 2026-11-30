@@ -23,24 +23,6 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 | 1   | Réaliser la US-06b (sauvegarde session) | Une fois commit sur GitHub               |
 | 2   | Fix les issues ouvertes                 | Une fois l'issue fermée                  |
 
----
+### CI avec son étape de documentation
 
-## Partie B : rétrospective de fin de projet (séance 4, 3 questions)
-
-### 1. Estimation et réalité (3 US)
-
-| US | Estimation (points) | Temps réel passé | Commentaire |
-|---|---|---|---|
-| | | | |
-
-Conclusion sur l'estimation en difficulté (2 lignes) :
-
-### 2. Une pratique
-
-Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) :
-
-### 3. L'IA
-
-- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) :
-- Nombre de propositions rejetées ou corrigées :
-- Ce que nous ferions différemment :
+[https://github.com/OmegazonCMoi/projet-capi/actions/runs/46457003881](https://github.com/OmegazonCMoi/projet-capi/actions/runs/46457003881)

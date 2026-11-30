@@ -21,7 +21,8 @@ export const RULES = {
    * sont identiques, sinon un revote.
    *
    * Décision : R2, ligne 1 (5, 5, 5 → validé).
-   * Contre-exemple : R2, ligne 2 (5, 5, 8 → revote).
+   * Décision : R2, ligne 2 (5, 5, 8 → revote).
+   * Décision : R2, ligne 8 (3, 3, ? → revote).
    */
   strict: (votes: string[]): RuleResult =>
     votes.every((v) => v === votes[0])
@@ -30,14 +31,14 @@ export const RULES = {
 
   /**
    * Applique la règle médiane : trie les votes selon leur classement
-   * et retient la valeur située à l'indice médian.
+   * et retient la valeur située à l'indice médian supérieur.
    *
    * @param votes - Liste des votes des joueurs.
    * @returns Un résultat validé contenant la valeur médiane retenue.
    *
-   * Décision : R2, ligne 3 (désaccord au premier tour → revote).
+   * Décision : R2, ligne 3 (3, 5, 8 → revote au premier tour).
    * Décision : R2, ligne 4 (3, 5, 8 → validé avec 5).
-   * Décision : R2, ligne 5 (unanimité au premier tour → validé).
+   * Décision : R2, ligne 5 (5, 5, 5 → validé au premier tour).
    * Décision : R2, ligne 6 (3, 5, 8, 13 → validé avec 8).
    * Décision : R2, ligne 7 (3, 3, 5, 5 → validé avec 5).
    */
@@ -47,14 +48,15 @@ export const RULES = {
   },
 
   /**
-   * Applique la règle de majorité relative : une valeur est retenue
+   * Applique la règle de majorité absolue : une valeur est retenue
    * uniquement si elle représente strictement plus de 50 % des votes.
    *
    * @param votes - Liste des votes des joueurs.
    * @returns Un résultat validé avec la valeur majoritaire si elle dépasse
    * 50 % des votes, sinon un revote.
    *
-   * Décision : aucune ligne de R2 ne teste directement cette règle.
+   * Décision : R2, ligne 9 (3, 5, 5, 5 → validé avec 5).
+   * Décision : R2, ligne 10 (3, 8, 13, 40 → revote).
    */
   majority: (votes: string[]): RuleResult => {
     const counts = new Map<string, number>();

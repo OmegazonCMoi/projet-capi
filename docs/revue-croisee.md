@@ -16,7 +16,7 @@ Pour chaque point : **OK / À améliorer / Problème**, avec **une référence p
 
 ## Synthèse (2 phrases)
 
-À revoir le fonctionnement de la médiane. Le code est propre sans résidus et bien organisé. LGTM
+Avec la sélection de la règle médiane, dans le cas d'une partie avec deux joueurs, l'unanimité est forcément utilisée sans prendre en compte la valeur médiane. Le code reste cependant lisible, sans résidus et bien organisé. LGTM
 
 ## Issues ouvertes dans le dépôt relu
 
