@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+#documentation
+/site
+
 # next.js
 /.next/
 /out/
