@@ -63,6 +63,8 @@ La sauvegarde café est téléchargée quand tous les joueurs votent ☕ ; on la
 ## Fichiers d'exemple
 
 - [exemples/association-animaliere.json](exemples/association-animaliere.json) : un backlog à charger
+- [exemples/association-animaliere-session.json](exemples/association-animaliere-session.json) : un backlog mis en pause
+- [exemples/association-animaliere-estime.json](exemples/association-animaliere-estime.json) : un backlog estimé
 
 ## Règles et sélection
 
