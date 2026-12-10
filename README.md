@@ -1,32 +1,94 @@
 ![CI](https://github.com/OmegazonCMoi/projet-capi/actions/workflows/ci.yml/badge.svg)
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Planning Poker
 
-## Getting Started
+Application web pour estimer un backlog en équipe, au Planning Poker.
+On charge un backlog JSON, chaque joueur vote avec une carte, et l'app valide l'estimation selon la règle choisie.
+À la fin, on exporte le backlog estimé ; une pause café sauvegarde la partie pour la reprendre plus tard.
 
-First, run the setup command :
+## Prérequis
+
+- Node.js 26
+
+## Installation, lancement et tests
 
 ```bash
-npm run setup
+npm run setup          # configurer
+npm run dev            # lancer sur http://localhost:3000 (fait auto par npm run setup)
+npm test               # tests (Vitest)
+npm run test:coverage  # tests + couverture
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Format du backlog
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```json
+{
+  "projet": "Mon projet",
+  "fonctionnalites": [
+    { "id": "F1", "titre": "Ajouter un animal" },
+    { "id": "F2", "titre": "Consulter la liste des animaux" }
+  ]
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Formats de l'export final et de la sauvegarde café
 
-## Learn More
+L'export final reprend le backlog avec l'estimation et les tours de chaque fonctionnalité.  
+La sauvegarde café est téléchargée quand tous les joueurs votent ☕ ; on la recharge avec « Reprendre une session ».
 
-To learn more about Next.js, take a look at the following resources:
+```jsonc
+{
+  "projet": "Mon projet",
+  "regle": "median",
+  "fonctionnalites": [
+    {
+      "id": "F1", "titre": "Ajouter un animal", "estimation": "5",
+      "tours": [{ "tour": 1, "votes": [{ "joueur": "Alice", "vote": "3" }, { "joueur": "Bob", "vote": "5" }] }]
+    }
+  ]
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```jsonc
+{
+  "joueurs": ["Alice", "Bob"],
+  "regle": "median",
+  "backlog": { "projet": "Mon projet", "fonctionnalites": [{ "id": "F1", "titre": "Ajouter un animal" }] },
+  "estimations": { "F1": "5" },
+  "historique": { "F1": [{ "tour": 1, "votes": [{ "joueur": "Alice", "vote": "☕" }, { "joueur": "Bob", "vote": "☕" }] }] },
+  "fonctionnaliteCouranteId": "F1"
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Fichiers d'exemple
 
-## Deploy on Vercel
+- [exemples/association-animaliere.json](exemples/association-animaliere.json) : un backlog à charger
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Règles et sélection
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cartes : 0, 1/2, 1, 2, 3, 5, 8, 13, 20, 40, 100, ? et ☕.
+
+- **premier tour** : toujours à l'unanimité, quelle que soit la règle.
+- **strict** : tout le monde vote la même valeur, sinon on revote.
+- **median** : on retient la valeur du milieu.
+- **majority** : une valeur votée par plus de 50 % des joueurs, sinon on revote.
+
+La règle se choisit dans la liste « Règle (à partir du 2e tour) » de l'écran de configuration. Le code est dans [lib/rules.ts](lib/rules.ts).
+
+## Documentation
+
+Générée par TypeDoc depuis `lib/` et publiée par la CI : [omegazoncmoi.github.io/projet-capi](https://omegazoncmoi.github.io/projet-capi/).
+
+## Choix et limites
+
+**Choix :**
+
+- **Next.js** → Choisi pour bénéficier d’un framework structuré, adapté au développement d’une application web moderne et évolutive et simple à prendre en main pour des personnes ayant des bases en JavaScript.
+- **Médiane** → Choisi pour obtenir une estimation collective équilibrée, moins sensible aux votes extrêmes.
+- **Mode sombre** → Choisi pour offrir un meilleur confort visuel et une interface agréable lors des sessions d’estimation.
+
+**Limites :**
+
+- **Multijoueur** → L’absence de synchronisation en temps réel limite l’utilisation à un seul appareil.
+- **Stockage JSON** → Choisi pour sa simplicité, mais ne permet pas une gestion centralisée et persistante des données.
+- **Authentification** → Non implémentée afin de conserver une application simple, sans gestion de comptes ni de permissions.
