@@ -73,6 +73,20 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture du flux UI (export, café, reprise) ; `tsc --noEmit`.
 - **Changé / rejeté** : `buildEstimatedBacklog` inclut `regle` ; `lib/session.ts` (détection café, snapshot, parse) branché dans `page.tsx`. Pas d’autre persistance serveur.
 
+### 2026-12-10 — Mise à jour Next.js 16.5.1 (issue #8)
+
+- **Demande** : mettre Next.js à jour vers la dernière version pour corriger les vulnérabilités.
+- **Résultat** : accepté (PR #10).
+- **Vérifié** : `npm audit` avant/après (7 failles `next` ≤ 16.4.4 corrigées) ; build, tests, lint ; CI.
+- **Changé / rejeté** : `next` + `eslint-config-next` en 16.5.1 ; React inchangé, pas de codemod (version mineure). Alertes restantes sur des dépendances de dev hors périmètre.
+
+### 2026-12-10 — Refactor de `page.tsx` (issue #7)
+
+- **Demande** : rendre `app/page.tsx` plus lisible sans changer le comportement ni l'apparence.
+- **Résultat** : modifié (test d'intégration de la page proposé puis rejeté).
+- **Vérifié** : tests existants, `tsc --noEmit`, `eslint`, build ; CI de la PR #11.
+- **Changé / rejeté** : `page.tsx` 430 → 70 lignes ; état et actions dans le hook `lib/use-planning-poker.ts` ; composants `SetupPanel`, `PlayerBadges`, `VotingCards` / `RoundResults`, `PlayingCard` ; `downloadJson` + `slugify` dans `lib/download.ts`. Markup et classes inchangés.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
