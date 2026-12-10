@@ -73,9 +73,29 @@ describe("Carte café et sauvegarde de session", () => {
     expect(restored.backlog.fonctionnalites).toHaveLength(2);
   });
 
-  it("test_CA_06b_1_sauvegarde_invalide_refusee", () => {
-    expect(() => parseSessionSnapshot("{")).toThrow();
-    expect(() => parseSessionSnapshot("{}")).toThrow();
-    expect(() => parseSessionSnapshot('"pas un objet"')).toThrow();
+  const valide = {
+    joueurs: ["Alice", "Bob"],
+    regle: "strict",
+    backlog: { projet: "Demo", fonctionnalites: [{ id: "F1", titre: "A" }] },
+    estimations: {},
+    fonctionnaliteCouranteId: "F1",
+  };
+
+  // Refus "propre" = message d'erreur lisible, jamais un TypeError interne.
+  it.each([
+    ["JSON incorrect", "{"],
+    ["null", "null"],
+    ["chaîne", '"pas un objet"'],
+    ["objet vide", "{}"],
+    ["aucun joueur", { ...valide, joueurs: [] }],
+    ["règle inconnue", { ...valide, regle: "moyenne" }],
+    ["backlog sans fonctionnalité", { ...valide, backlog: { projet: "Demo", fonctionnalites: [] } }],
+    ["projet non textuel", { ...valide, backlog: { ...valide.backlog, projet: 42 } }],
+    ["fonctionnalité nulle", { ...valide, backlog: { projet: "Demo", fonctionnalites: [null] } }],
+    ["estimations en tableau", { ...valide, estimations: ["5"] }],
+    ["fonctionnalité courante non textuelle", { ...valide, fonctionnaliteCouranteId: 1 }],
+  ])("test_CA_06b_1_sauvegarde_invalide_refusee (%s)", (_, data) => {
+    const raw = typeof data === "string" ? data : JSON.stringify(data);
+    expect(() => parseSessionSnapshot(raw)).toThrow(/^Sauvegarde invalide/);
   });
 });

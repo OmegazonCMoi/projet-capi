@@ -28,6 +28,9 @@ export function buildSessionSnapshot(
   };
 }
 
+const isText = (v: unknown): v is string =>
+  typeof v === "string" && v.trim() !== "";
+
 export function parseSessionSnapshot(raw: string): SessionSnapshot {
   let data: unknown;
   try {
@@ -48,12 +51,14 @@ export function parseSessionSnapshot(raw: string): SessionSnapshot {
     !RULE_NAMES.includes(s.regle as Rule) ||
     !s.backlog ||
     typeof s.backlog !== "object" ||
-    !s.backlog.projet?.trim() ||
-    !s.backlog.fonctionnalites?.length ||
+    !isText(s.backlog.projet) ||
+    !Array.isArray(s.backlog.fonctionnalites) ||
+    s.backlog.fonctionnalites.length === 0 ||
+    !s.backlog.fonctionnalites.every((f) => f && typeof f === "object") ||
     !s.estimations ||
     typeof s.estimations !== "object" ||
     Array.isArray(s.estimations) ||
-    !s.fonctionnaliteCouranteId?.trim()
+    !isText(s.fonctionnaliteCouranteId)
   ) {
     throw new Error("Sauvegarde invalide : champs manquants.");
   }
