@@ -34,8 +34,9 @@ export function usePlanningPoker() {
   const [rule, setRule] = useState<Rule>("median");
   const [tour, setTour] = useState(1);
   const [estimates, setEstimates] = useState<Record<string, string>>({});
+  const [started, setStarted] = useState(false);
 
-  const ready = players.length >= MIN_PLAYERS && backlog !== null;
+  const canStart = players.length >= MIN_PLAYERS && backlog !== null;
   const feature = backlog?.fonctionnalites[featureIndex] ?? null;
   const turn = round ? currentPlayer(round) : null;
   const revealedVotes = round?.revealed
@@ -104,6 +105,11 @@ export function usePlanningPoker() {
     }
   }
 
+  // Démarrage explicite : la configuration (dont la règle) reste visible tant qu'on n'a pas lancé.
+  function startGame() {
+    if (canStart) setStarted(true);
+  }
+
   function startVote() {
     setTour(1);
     setRound(createRound(players.length));
@@ -166,6 +172,7 @@ export function usePlanningPoker() {
     setFeatureIndex(0);
     setTour(1);
     setError("");
+    setStarted(false);
   }
 
   return {
@@ -181,8 +188,10 @@ export function usePlanningPoker() {
     turn,
     coffeeBreak,
     result,
-    ready,
+    canStart,
+    started,
     done,
+    startGame,
     addPlayer,
     removePlayer,
     loadBacklog,

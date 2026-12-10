@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import type { Backlog } from "@/lib/backlog";
 import { RULE_NAMES, type Rule } from "@/lib/rules";
 import { MIN_PLAYERS } from "@/lib/vote";
 
@@ -35,20 +36,26 @@ export function SetupPanel({
   players,
   onAddPlayer,
   onRemovePlayer,
+  backlog,
   onBacklogFile,
   onSessionFile,
   error,
   rule,
   onRuleChange,
+  canStart,
+  onStart,
 }: {
   players: string[];
   onAddPlayer: (name: string) => boolean;
   onRemovePlayer: (index: number) => void;
+  backlog: Backlog | null;
   onBacklogFile: (file: File | undefined) => void;
   onSessionFile: (file: File | undefined) => void;
   error: string;
   rule: Rule;
   onRuleChange: (rule: Rule) => void;
+  canStart: boolean;
+  onStart: () => void;
 }) {
   const [name, setName] = useState("");
 
@@ -59,12 +66,16 @@ export function SetupPanel({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (onAddPlayer(name)) setName("");
+          if (!onAddPlayer(name)) return;
+          setName("");
+          // « Ajouter » se désactive une fois le champ vidé : on rend le focus au champ.
+          e.currentTarget.querySelector("input")?.focus();
         }}
         className="flex max-w-md items-end gap-2"
       >
         <div className="min-w-0 flex-1 [&_>div]:max-w-none">
           <Input
+            id="player-name"
             label="Joueur"
             placeholder="Nom"
             value={name}
@@ -103,6 +114,12 @@ export function SetupPanel({
       <div className="max-w-md space-y-3">
         <JsonFileInput label="Backlog JSON" onFile={onBacklogFile} />
         <JsonFileInput label="Reprendre une session" onFile={onSessionFile} />
+        {backlog ? (
+          <p className="text-sm text-zinc-300">
+            Backlog chargé : {backlog.projet} ·{" "}
+            {backlog.fonctionnalites.length} fonctionnalité(s)
+          </p>
+        ) : null}
         {error ? <p className="text-sm text-[#f87171]">{error}</p> : null}
       </div>
 
@@ -120,6 +137,12 @@ export function SetupPanel({
           ))}
         </select>
       </label>
+
+      <div>
+        <Button type="button" onClick={onStart} disabled={!canStart}>
+          Commencer la partie
+        </Button>
+      </div>
     </>
   );
 }

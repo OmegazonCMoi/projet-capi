@@ -94,6 +94,16 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : `tsc --noEmit`, `eslint`, tests existants.
 - **Changé / rejeté** : constante `MIN_PLAYERS = 2` dans `lib/vote.ts` ; la partie ne démarre (`ready`) qu'à partir de 2 joueurs ; message « Au moins 2 joueurs pour lancer la partie. » dans l'écran de configuration.
 
+### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier)
+
+- **Demande** : vérifier que les votes sont cachés avant révélation, qu'aucun choix n'est orienté et que le jeu est utilisable au clavier ; corriger les points 1, 2 et 3 de l'audit.
+- **Résultat** : modifié (audit complet proposé, seuls 3 correctifs retenus ; « Valider mon vote » et « Revoter » en pause café écartés).
+- **Vérifié** : lecture du code ; `tsc --noEmit`, `eslint`, tests existants, build. Pas de test navigateur.
+- **Changé / rejeté** :
+  1. Fuite du vote par le focus : la main est remontée à chaque joueur (`key={turn}`), le focus va sur « À X de voter ».
+  2. Règle imposée par défaut : la partie ne démarre plus automatiquement, bouton « Commencer la partie » ; backlog chargé affiché ; règle affichée pendant la partie.
+  3. Clavier : focus placé sur le titre de la fonctionnalité, les cartes ou les résultats à chaque étape (`lib/use-focus-on-mount.ts`) ; focus rendu au champ après « Ajouter » ; label « Joueur » relié au champ.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
