@@ -7,16 +7,44 @@ export type Backlog = {
   fonctionnalites: Fonctionnalite[];
 };
 
+/** Votes révélés d'un tour, dans l'ordre des joueurs. */
+export type Tour = {
+  tour: number;
+  votes: { joueur: string; vote: string }[];
+};
+
+/** Tours joués, par id de fonctionnalité. */
+export type Historique = Record<string, Tour[]>;
+
+/** Ajoute à l'historique un tour révélé (votes dans l'ordre des joueurs), sans modifier l'original. */
+export function addTour(
+  historique: Historique,
+  featureId: string,
+  tour: number,
+  joueurs: string[],
+  votes: string[],
+): Historique {
+  const entry: Tour = {
+    tour,
+    votes: joueurs.map((joueur, i) => ({ joueur, vote: votes[i] })),
+  };
+  return {
+    ...historique,
+    [featureId]: [...(historique[featureId] ?? []), entry],
+  };
+}
+
 export type BacklogEstime = {
   projet: string;
   regle: Rule;
-  fonctionnalites: (Fonctionnalite & { estimation: string })[];
+  fonctionnalites: (Fonctionnalite & { estimation: string; tours: Tour[] })[];
 };
 
 export function buildEstimatedBacklog(
   backlog: Backlog,
   estimates: Record<string, string>,
   regle: Rule,
+  historique: Historique = {},
 ): BacklogEstime {
   return {
     projet: backlog.projet,
@@ -24,6 +52,7 @@ export function buildEstimatedBacklog(
     fonctionnalites: backlog.fonctionnalites.map((f) => ({
       ...f,
       estimation: estimates[f.id] ?? "",
+      tours: historique[f.id] ?? [],
     })),
   };
 }

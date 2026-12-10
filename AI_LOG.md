@@ -87,6 +87,30 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : tests existants, `tsc --noEmit`, `eslint`, build ; CI de la PR #11.
 - **Changé / rejeté** : `page.tsx` 430 → 70 lignes ; état et actions dans le hook `lib/use-planning-poker.ts` ; composants `SetupPanel`, `PlayerBadges`, `VotingCards` / `RoundResults`, `PlayingCard` ; `downloadJson` + `slugify` dans `lib/download.ts`. Markup et classes inchangés.
 
+### 2026-12-10 — Minimum 2 joueurs
+
+- **Demande** : empêcher de lancer une partie avec un seul joueur.
+- **Résultat** : accepté.
+- **Vérifié** : `tsc --noEmit`, `eslint`, tests existants.
+- **Changé / rejeté** : constante `MIN_PLAYERS = 2` dans `lib/vote.ts` ; la partie ne démarre (`ready`) qu'à partir de 2 joueurs ; message « Au moins 2 joueurs pour lancer la partie. » dans l'écran de configuration.
+
+### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier)
+
+- **Demande** : vérifier que les votes sont cachés avant révélation, qu'aucun choix n'est orienté et que le jeu est utilisable au clavier ; corriger les points 1, 2 et 3 de l'audit.
+- **Résultat** : modifié (audit complet proposé, seuls 3 correctifs retenus ; « Valider mon vote » et « Revoter » en pause café écartés).
+- **Vérifié** : lecture du code ; `tsc --noEmit`, `eslint`, tests existants, build. Pas de test navigateur.
+- **Changé / rejeté** :
+  1. Fuite du vote par le focus : la main est remontée à chaque joueur (`key={turn}`), le focus va sur « À X de voter ».
+  2. Règle imposée par défaut : la partie ne démarre plus automatiquement, bouton « Commencer la partie » ; backlog chargé affiché ; règle affichée pendant la partie.
+  3. Clavier : focus placé sur le titre de la fonctionnalité, les cartes ou les résultats à chaque étape (`lib/use-focus-on-mount.ts`) ; focus rendu au champ après « Ajouter » ; label « Joueur » relié au champ.
+
+### 2026-12-10 — Historique des tours
+
+- **Demande** : conserver et exporter les votes de chaque tour.
+- **Résultat** : accepté.
+- **Vérifié** : tests `addTour`, export avec `tours`, sauvegarde/reprise avec historique, ancienne sauvegarde sans historique, historique invalide refusé ; `tsc --noEmit`, `eslint`, build.
+- **Changé / rejeté** : `addTour` + types `Tour` / `Historique` dans `lib/backlog.ts` ; chaque fonctionnalité exportée a un champ `tours` (`[{ tour, votes: [{ joueur, vote }] }]`). Historique aussi sauvegardé à la pause café et restauré à la reprise (absent = vide, pour les anciennes sauvegardes). Pas d'affichage de l'historique dans l'interface.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :

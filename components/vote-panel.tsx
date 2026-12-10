@@ -1,9 +1,47 @@
+"use client";
+
 import { PlayingCard } from "@/components/playing-card";
 import { Button } from "@/components/ui/button";
-import type { RuleResult } from "@/lib/rules";
+import type { Fonctionnalite } from "@/lib/backlog";
+import type { Rule, RuleResult } from "@/lib/rules";
+import { useFocusOnMount } from "@/lib/use-focus-on-mount";
 import { CARTES, type Carte, type VoteRound } from "@/lib/vote";
 
-/** Main de cartes du joueur dont c'est le tour. */
+/** Projet, progression, règle choisie et fonctionnalité en cours d'estimation. */
+export function FeatureHeader({
+  projet,
+  index,
+  total,
+  rule,
+  feature,
+}: {
+  projet: string;
+  index: number;
+  total: number;
+  rule: Rule;
+  feature: Fonctionnalite;
+}) {
+  const titleRef = useFocusOnMount<HTMLParagraphElement>();
+  return (
+    <div className="space-y-1">
+      <p className="text-xs text-zinc-400">
+        {projet} · {index + 1}/{total} · règle {rule}
+      </p>
+      <p
+        ref={titleRef}
+        tabIndex={-1}
+        className="text-lg font-medium tracking-tight outline-none"
+      >
+        {feature.id} — {feature.titre}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Main de cartes du joueur dont c'est le tour.
+ * À remonter à chaque joueur (`key`) : sinon le focus resterait sur la carte choisie par le joueur précédent.
+ */
 export function VotingCards({
   player,
   onVote,
@@ -11,9 +49,15 @@ export function VotingCards({
   player: string;
   onVote: (carte: Carte) => void;
 }) {
+  const promptRef = useFocusOnMount<HTMLParagraphElement>();
   return (
     <div className="space-y-4">
-      <p className="text-sm text-zinc-500" aria-live="polite">
+      <p
+        ref={promptRef}
+        tabIndex={-1}
+        className="text-sm text-zinc-500 outline-none"
+        aria-live="polite"
+      >
         À <span className="font-bold text-white">{player}</span> de voter
       </p>
       <div
@@ -53,9 +97,12 @@ export function RoundResults({
   onNextFeature: () => void;
   onDownload: () => void;
 }) {
+  const titleRef = useFocusOnMount<HTMLParagraphElement>();
   return (
     <div className="space-y-5" aria-live="polite">
-      <p className="text-sm font-medium">Résultats · tour {tour}</p>
+      <p ref={titleRef} tabIndex={-1} className="text-sm font-medium outline-none">
+        Résultats · tour {tour}
+      </p>
       <ul className="flex flex-wrap justify-center gap-6">
         {players.map((p, i) => (
           <li key={`${p}-${i}`} className="flex flex-col items-center gap-2">
