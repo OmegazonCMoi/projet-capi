@@ -4,27 +4,29 @@ Une entrée par tâche. Quatre points seulement — l'historique Git donne le re
 
 | Outil | Modèle | Mode |
 |---|---|---|
-| Cursor | Composer | agent |
+| Cursor | Composer 2.5 | agent |
+| Claude Code | Opus 5.5 | agent |
+| ChatGPT | GPT-6.2 | chat |
 
 Instructions agent versionnées : `AGENTS.md`
 
 ## Entrées
 
-### 2026-11-02 — Interface joueurs (style Uber)
+### 2026-11-02 — Interface joueurs (style Uber) (US-01a)
 
 - **Demande** : interface simple style Uber pour ajouter des joueurs et saisir leur nom.
 - **Résultat** : modifié (UI reprise ensuite).
 - **Vérifié** : lecture de la page / styles / R1 ; pas de test UI.
 - **Changé / rejeté** : formulaire + liste en état local ; thème noir/vert. Pas de votes ni persistance.
 
-### 2026-11-02 — Refonte UI puis Minimalist Components
+### 2026-11-02 — Refonte UI puis Minimalist Components (US-01a)
 
 - **Demande** : UI jugée horrible → refaire, puis s'aligner sur https://minimalist-components.vercel.app/
 - **Résultat** : modifié (tailles ajustées après coup : trop gros → trop petit → `md`).
 - **Vérifié** : docs CLI Minimalist ; build.
 - **Changé / rejeté** : kit Button/Input ; style Uber custom abandonné ; centrage vertical gardé.
 
-### 2026-11-02 — Chargement backlog JSON
+### 2026-11-02 — Chargement backlog JSON (US-O1b)
 
 - **Demande** : charger un backlog `{ projet, fonctionnalites: [{ id, titre }] }` avec erreurs claires (fichier absent, JSON invalide, backlog vide).
 - **Résultat** : accepté.
@@ -38,7 +40,7 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture UI et test en local ; pas de test.
 - **Changé / rejeté** : `lib/vote.ts` + section vote dans `page.tsx`. Pas de règles de validation, export ni café.
 
-### 2026-11-05 — UI session (badges + cartes)
+### 2026-11-05 — UI session (badges + cartes) (US-05)
 
 - **Demande** : cacher le setup une fois prêt ; badges pastel en ligne ; vraies cartes de jeu.
 - **Résultat** : accepté.
@@ -59,14 +61,14 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : `tests/backlog.test.ts` ; `tsc --noEmit`.
 - **Changé / rejeté** : `buildEstimatedBacklog` + bouton fin de partie. Pas de sauvegarde café / reprise.
 
-### 2026-11-29 — Règle majorité absolue
+### 2026-11-29 — Règle majorité absolue (US-03)
 
 - **Demande** : ajouter une 3e règle « majorité absolue ».
 - **Résultat** : accepté.
 - **Vérifié** : `npm test -- tests/rule.test.ts`.
 - **Changé / rejeté** : entrée `majority` dans `RULES` (> 50 %). `strict` / `median` inchangés ; sélecteur via `RULE_NAMES`.
 
-### 2026-11-30 — Export avec règle + session café
+### 2026-11-30 — Export avec règle + session café (US-06a, US-06b)
 
 - **Demande** : export JSON final avec estimations et règle choisie ; pause café (sauvegarde) et reprise depuis le menu.
 - **Résultat** : accepté.
@@ -87,14 +89,14 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : tests existants, `tsc --noEmit`, `eslint`, build ; CI de la PR #11.
 - **Changé / rejeté** : `page.tsx` 430 → 70 lignes ; état et actions dans le hook `lib/use-planning-poker.ts` ; composants `SetupPanel`, `PlayerBadges`, `VotingCards` / `RoundResults`, `PlayingCard` ; `downloadJson` + `slugify` dans `lib/download.ts`. Markup et classes inchangés.
 
-### 2026-12-10 — Minimum 2 joueurs
+### 2026-12-10 — Minimum 2 joueurs (US-01a)
 
 - **Demande** : empêcher de lancer une partie avec un seul joueur.
 - **Résultat** : accepté.
 - **Vérifié** : `tsc --noEmit`, `eslint`, tests existants.
 - **Changé / rejeté** : constante `MIN_PLAYERS = 2` dans `lib/vote.ts` ; la partie ne démarre (`ready`) qu'à partir de 2 joueurs ; message « Au moins 2 joueurs pour lancer la partie. » dans l'écran de configuration.
 
-### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier)
+### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier) (US-01a, US-03, US-05)
 
 - **Demande** : vérifier que les votes sont cachés avant révélation, qu'aucun choix n'est orienté et que le jeu est utilisable au clavier ; corriger les points 1, 2 et 3 de l'audit.
 - **Résultat** : modifié (audit complet proposé, seuls 3 correctifs retenus ; « Valider mon vote » et « Revoter » en pause café écartés).
