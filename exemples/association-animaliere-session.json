@@ -1,0 +1,268 @@
+{
+  "joueurs": [
+    "Alice",
+    "Bob",
+    "Chloé"
+  ],
+  "regle": "median",
+  "backlog": {
+    "projet": "Les Pattes Solidaires - Gestion d'une association animalière",
+    "fonctionnalites": [
+      {
+        "id": "F1",
+        "titre": "Ajouter un animal recueilli dans l'association"
+      },
+      {
+        "id": "F2",
+        "titre": "Consulter la liste des animaux recueillis"
+      },
+      {
+        "id": "F3",
+        "titre": "Rechercher et filtrer les animaux par espèce, âge et statut"
+      },
+      {
+        "id": "F4",
+        "titre": "Modifier les informations d'un animal"
+      },
+      {
+        "id": "F5",
+        "titre": "Gérer le dossier médical et les vaccinations d'un animal"
+      },
+      {
+        "id": "F6",
+        "titre": "Planifier les rendez-vous vétérinaires"
+      },
+      {
+        "id": "F7",
+        "titre": "Recevoir des rappels pour les soins et les vaccinations"
+      },
+      {
+        "id": "F8",
+        "titre": "Publier les fiches des animaux disponibles à l'adoption"
+      },
+      {
+        "id": "F9",
+        "titre": "Soumettre une demande d'adoption en ligne"
+      },
+      {
+        "id": "F10",
+        "titre": "Traiter et suivre les demandes d'adoption"
+      },
+      {
+        "id": "F11",
+        "titre": "Gérer les familles d'accueil et leurs disponibilités"
+      },
+      {
+        "id": "F12",
+        "titre": "Associer un animal à une famille d'accueil"
+      },
+      {
+        "id": "F13",
+        "titre": "Gérer les inscriptions et les profils des bénévoles"
+      },
+      {
+        "id": "F14",
+        "titre": "Organiser le planning des bénévoles"
+      },
+      {
+        "id": "F15",
+        "titre": "Gérer les stocks de nourriture et de matériel"
+      },
+      {
+        "id": "F16",
+        "titre": "Recevoir une alerte lorsque le stock devient insuffisant"
+      },
+      {
+        "id": "F17",
+        "titre": "Permettre aux visiteurs de faire un don en ligne"
+      },
+      {
+        "id": "F18",
+        "titre": "Consulter l'historique des dons et des dépenses"
+      },
+      {
+        "id": "F19",
+        "titre": "Gérer les comptes utilisateurs et leurs droits d'accès"
+      },
+      {
+        "id": "F20",
+        "titre": "Afficher un tableau de bord des statistiques de l'association"
+      }
+    ]
+  },
+  "estimations": {
+    "F1": "3",
+    "F2": "2",
+    "F3": "5",
+    "F4": "3",
+    "F5": "8"
+  },
+  "historique": {
+    "F1": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "3"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "3"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "3"
+          }
+        ]
+      }
+    ],
+    "F2": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "1"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "2"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "3"
+          }
+        ]
+      },
+      {
+        "tour": 2,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "2"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "1"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "3"
+          }
+        ]
+      }
+    ],
+    "F3": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "3"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "5"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "8"
+          }
+        ]
+      },
+      {
+        "tour": 2,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "5"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "3"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "8"
+          }
+        ]
+      }
+    ],
+    "F4": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "3"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "3"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "3"
+          }
+        ]
+      }
+    ],
+    "F5": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "5"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "8"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "13"
+          }
+        ]
+      },
+      {
+        "tour": 2,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "8"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "5"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "13"
+          }
+        ]
+      }
+    ],
+    "F6": [
+      {
+        "tour": 1,
+        "votes": [
+          {
+            "joueur": "Alice",
+            "vote": "☕"
+          },
+          {
+            "joueur": "Bob",
+            "vote": "☕"
+          },
+          {
+            "joueur": "Chloé",
+            "vote": "☕"
+          }
+        ]
+      }
+    ]
+  },
+  "fonctionnaliteCouranteId": "F6"
+}
