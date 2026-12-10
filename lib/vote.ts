@@ -16,6 +16,9 @@ export const CARTES = [
 
 export type Carte = (typeof CARTES)[number];
 
+/** Nombre minimum de joueurs pour lancer une partie. */
+export const MIN_PLAYERS = 2;
+
 export type VoteRound = {
   votes: (Carte | null)[];
   revealed: boolean;

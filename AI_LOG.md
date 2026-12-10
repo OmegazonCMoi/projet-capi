@@ -87,6 +87,13 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : tests existants, `tsc --noEmit`, `eslint`, build ; CI de la PR #11.
 - **Changé / rejeté** : `page.tsx` 430 → 70 lignes ; état et actions dans le hook `lib/use-planning-poker.ts` ; composants `SetupPanel`, `PlayerBadges`, `VotingCards` / `RoundResults`, `PlayingCard` ; `downloadJson` + `slugify` dans `lib/download.ts`. Markup et classes inchangés.
 
+### 2026-12-10 — Minimum 2 joueurs
+
+- **Demande** : empêcher de lancer une partie avec un seul joueur.
+- **Résultat** : accepté.
+- **Vérifié** : `tsc --noEmit`, `eslint`, tests existants.
+- **Changé / rejeté** : constante `MIN_PLAYERS = 2` dans `lib/vote.ts` ; la partie ne démarre (`ready`) qu'à partir de 2 joueurs ; message « Au moins 2 joueurs pour lancer la partie. » dans l'écran de configuration.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :

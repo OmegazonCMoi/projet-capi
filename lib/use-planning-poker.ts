@@ -14,6 +14,7 @@ import {
 import {
   createRound,
   currentPlayer,
+  MIN_PLAYERS,
   selectCard,
   type Carte,
   type VoteRound,
@@ -34,7 +35,7 @@ export function usePlanningPoker() {
   const [tour, setTour] = useState(1);
   const [estimates, setEstimates] = useState<Record<string, string>>({});
 
-  const ready = players.length > 0 && backlog !== null;
+  const ready = players.length >= MIN_PLAYERS && backlog !== null;
   const feature = backlog?.fonctionnalites[featureIndex] ?? null;
   const turn = round ? currentPlayer(round) : null;
   const revealedVotes = round?.revealed

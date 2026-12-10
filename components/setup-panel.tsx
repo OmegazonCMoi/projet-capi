@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RULE_NAMES, type Rule } from "@/lib/rules";
+import { MIN_PLAYERS } from "@/lib/vote";
 
 function JsonFileInput({
   label,
@@ -93,6 +94,11 @@ export function SetupPanel({
           </li>
         ))}
       </ul>
+      {players.length < MIN_PLAYERS ? (
+        <p className="max-w-md text-xs text-zinc-500">
+          Au moins {MIN_PLAYERS} joueurs pour lancer la partie.
+        </p>
+      ) : null}
 
       <div className="max-w-md space-y-3">
         <JsonFileInput label="Backlog JSON" onFile={onBacklogFile} />
