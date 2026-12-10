@@ -26,7 +26,7 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : docs CLI Minimalist ; build.
 - **Changé / rejeté** : kit Button/Input ; style Uber custom abandonné ; centrage vertical gardé.
 
-### 2026-11-02 — Chargement backlog JSON (US-O1b)
+### 2026-11-02 — Chargement backlog JSON (US-01b)
 
 - **Demande** : charger un backlog `{ projet, fonctionnalites: [{ id, titre }] }` avec erreurs claires (fichier absent, JSON invalide, backlog vide).
 - **Résultat** : accepté.
@@ -47,7 +47,7 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture UI ; pas de test visuel.
 - **Changé / rejeté** : setup masqué si `ready` ; pastels stables par nom ; `PlayingCard` CSS. Pas de lib externe.
 
-### 2026-11-19 — Moteur de règles + branchement (US-06, US-07)
+### 2026-11-19 — Moteur de règles + branchement (US-02, US-03, US-04)
 
 - **Demande** : implémenter `evaluateVotes` avec `tests/rule.test.ts` comme spécification, puis le brancher après la révélation (validée ou nouveau tour, 1er tour à l'unanimité).
 - **Résultat** : accepté.
