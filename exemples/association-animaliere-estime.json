@@ -1,0 +1,707 @@
+{
+  "projet": "Les Pattes Solidaires - Gestion d'une association animalière",
+  "regle": "median",
+  "fonctionnalites": [
+    {
+      "id": "F1",
+      "titre": "Ajouter un animal recueilli dans l'association",
+      "estimation": "3",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "titre": "Consulter la liste des animaux recueillis",
+      "estimation": "2",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "1"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "2"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "3"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "2"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "1"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "titre": "Rechercher et filtrer les animaux par espèce, âge et statut",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "titre": "Modifier les informations d'un animal",
+      "estimation": "3",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "titre": "Gérer le dossier médical et les vaccinations d'un animal",
+      "estimation": "8",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "titre": "Planifier les rendez-vous vétérinaires",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "titre": "Recevoir des rappels pour les soins et les vaccinations",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "titre": "Publier les fiches des animaux disponibles à l'adoption",
+      "estimation": "3",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "2"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "2"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "titre": "Soumettre une demande d'adoption en ligne",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "titre": "Traiter et suivre les demandes d'adoption",
+      "estimation": "8",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "titre": "Gérer les familles d'accueil et leurs disponibilités",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "titre": "Associer un animal à une famille d'accueil",
+      "estimation": "3",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "2"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "2"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "titre": "Gérer les inscriptions et les profils des bénévoles",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "titre": "Organiser le planning des bénévoles",
+      "estimation": "8",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "titre": "Gérer les stocks de nourriture et de matériel",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "titre": "Recevoir une alerte lorsque le stock devient insuffisant",
+      "estimation": "3",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "titre": "Permettre aux visiteurs de faire un don en ligne",
+      "estimation": "13",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "13"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "20"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "13"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "titre": "Consulter l'historique des dons et des dépenses",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "3"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "3"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "titre": "Gérer les comptes utilisateurs et leurs droits d'accès",
+      "estimation": "8",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "titre": "Afficher un tableau de bord des statistiques de l'association",
+      "estimation": "8",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "5"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "8"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "votes": [
+            {
+              "joueur": "Alice",
+              "vote": "8"
+            },
+            {
+              "joueur": "Bob",
+              "vote": "5"
+            },
+            {
+              "joueur": "Chloé",
+              "vote": "13"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
