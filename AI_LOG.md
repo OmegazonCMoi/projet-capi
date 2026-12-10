@@ -111,6 +111,36 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : tests `addTour`, export avec `tours`, sauvegarde/reprise avec historique, ancienne sauvegarde sans historique, historique invalide refusé ; `tsc --noEmit`, `eslint`, build.
 - **Changé / rejeté** : `addTour` + types `Tour` / `Historique` dans `lib/backlog.ts` ; chaque fonctionnalité exportée a un champ `tours` (`[{ tour, votes: [{ joueur, vote }] }]`). Historique aussi sauvegardé à la pause café et restauré à la reprise (absent = vide, pour les anciennes sauvegardes). Pas d'affichage de l'historique dans l'interface.
 
+
+### 2026-12-10 — `docs(R0)` : clarification des cas d'utilisation
+
+- **Demande** : corriger les cas d'utilisation, leurs étapes et les références aux user stories.
+- **Résultat** : documentation corrigée.
+- **Vérifié** : comparaison du diff Git ; pas de test applicatif (documentation uniquement).
+- **Changé / rejeté** : vote déplacé dans CU-02 ; reprise de session ajoutée au scénario ; extensions renumérotées ; références des US et règles de validation réalignées.
+
+### 2026-12-10 — `docs(R1)` et `docs(R2)` : corrections des livrables
+
+- **Demande** : corriger les références, les données de retour réflexif et les justifications des décisions.
+- **Résultat** : documents mis à jour.
+- **Vérifié** : comparaison des diffs Git ; pas de test applicatif (documentation uniquement).
+- **Changé / rejeté** : R1 précise US-02 comme référence à 2 points et fixe la moyenne à 1,33 tour ; R2 passe à la séance 2, présente 10 cas et justifie les décisions ajoutées.
+
+### 2026-12-10 — `chore(exemples)` / `docs(readme)` : exemples JSON
+
+- **Demande** : fournir des exemples représentatifs et corriger leur présentation dans le README.
+- **Résultat** : exemples et documentation ajoutés ou corrigés.
+- **Vérifié** : inspection des fichiers JSON et des diffs README ; pas de test applicatif dédié.
+- **Changé / rejeté** : ajout d'un backlog estimé et d'une session sauvegardée ; liens vers les trois exemples dans le README ; structure et valeurs des exemples JSON de sauvegarde et de session remises en cohérence.
+
+### 2026-12-10 — `ci` : sécurisation du workflow GitHub Pages
+
+- **Demande** : réduire les permissions du workflow et figer les dépendances d'actions.
+- **Résultat** : workflow mis à jour.
+- **Vérifié** : inspection du diff Git ; aucune exécution CI attribuée à cette modification dans le journal.
+- **Changé / rejeté** : suppression de la permission `actions: write` ; actions `upload-pages-artifact` et `deploy-pages` référencées par SHA plutôt que par tag.
+
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
