@@ -1,3 +1,5 @@
+import type { Rule } from "./rules";
+
 export type Fonctionnalite = { id: string; titre: string };
 
 export type Backlog = {
@@ -7,15 +9,18 @@ export type Backlog = {
 
 export type BacklogEstime = {
   projet: string;
+  regle: Rule;
   fonctionnalites: (Fonctionnalite & { estimation: string })[];
 };
 
 export function buildEstimatedBacklog(
   backlog: Backlog,
   estimates: Record<string, string>,
+  regle: Rule,
 ): BacklogEstime {
   return {
     projet: backlog.projet,
+    regle,
     fonctionnalites: backlog.fonctionnalites.map((f) => ({
       ...f,
       estimation: estimates[f.id] ?? "",

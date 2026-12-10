@@ -10,6 +10,11 @@ import {
 } from "@/lib/backlog";
 import { evaluateVotes, RULE_NAMES, type Rule } from "@/lib/rules";
 import {
+  buildSessionSnapshot,
+  isAllCoffee,
+  parseSessionSnapshot,
+} from "@/lib/session";
+import {
   CARTES,
   createRound,
   currentPlayer,
@@ -17,6 +22,18 @@ import {
   type Carte,
   type VoteRound,
 } from "@/lib/vote";
+
+function downloadJson(filename: string, data: unknown) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 const BADGE_COLORS = [
   { bg: "#3b82f6", fg: "#93c5fd" },
@@ -89,9 +106,14 @@ export default function Home() {
   const ready = players.length > 0 && backlog !== null;
   const feature = backlog?.fonctionnalites[featureIndex] ?? null;
   const turn = round ? currentPlayer(round) : null;
-  const result = round?.revealed
-    ? evaluateVotes(round.votes.filter((v) => v !== null), rule, tour)
+  const revealedVotes = round?.revealed
+    ? round.votes.filter((v): v is Carte => v !== null)
     : null;
+  const coffeeBreak = !!revealedVotes && isAllCoffee(revealedVotes);
+  const result =
+    revealedVotes && !coffeeBreak
+      ? evaluateVotes(revealedVotes, rule, tour)
+      : null;
   const done =
     !!backlog &&
     featureIndex === backlog.fonctionnalites.length - 1 &&
@@ -126,6 +148,35 @@ export default function Home() {
         err instanceof Error
           ? err.message
           : "Impossible de charger le backlog.",
+      );
+    }
+  }
+
+  async function loadSession(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) {
+      setError("Fichier absent : choisissez une sauvegarde de session.");
+      return;
+    }
+    try {
+      const snap = parseSessionSnapshot(await file.text());
+      const idx = snap.backlog.fonctionnalites.findIndex(
+        (f) => f.id === snap.fonctionnaliteCouranteId,
+      );
+      setPlayers(snap.joueurs);
+      setRule(snap.regle);
+      setBacklog(snap.backlog);
+      setEstimates(snap.estimations);
+      setFeatureIndex(idx >= 0 ? idx : 0);
+      setRound(null);
+      setTour(1);
+      setError("");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger la sauvegarde.",
       );
     }
   }
@@ -166,16 +217,31 @@ export default function Home() {
 
   function downloadEstimatedBacklog() {
     if (!backlog) return;
-    const data = buildEstimatedBacklog(backlog, withCurrentEstimate());
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${backlog.projet.replace(/\s+/g, "-").toLowerCase()}-estime.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadJson(
+      `${backlog.projet.replace(/\s+/g, "-").toLowerCase()}-estime.json`,
+      buildEstimatedBacklog(backlog, withCurrentEstimate(), rule),
+    );
+  }
+
+  function saveCoffeeBreak() {
+    if (!backlog || !feature) return;
+    downloadJson(
+      `${backlog.projet.replace(/\s+/g, "-").toLowerCase()}-session.json`,
+      buildSessionSnapshot({
+        joueurs: players,
+        regle: rule,
+        backlog,
+        estimations: estimates,
+        fonctionnaliteCouranteId: feature.id,
+      }),
+    );
+    setPlayers([]);
+    setBacklog(null);
+    setRound(null);
+    setEstimates({});
+    setFeatureIndex(0);
+    setTour(1);
+    setError("");
   }
 
   return (
@@ -224,6 +290,15 @@ export default function Home() {
                 type="file"
                 accept=".json,application/json"
                 onChange={loadBacklog}
+                className="mt-1.5 block w-full text-sm text-zinc-300 file:mr-3 file:rounded-2xl file:border-0 file:bg-zinc-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-900"
+              />
+            </label>
+            <label className="block text-xs font-medium text-zinc-400">
+              Reprendre une session
+              <input
+                type="file"
+                accept=".json,application/json"
+                onChange={loadSession}
                 className="mt-1.5 block w-full text-sm text-zinc-300 file:mr-3 file:rounded-2xl file:border-0 file:bg-zinc-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-zinc-900"
               />
             </label>
@@ -310,7 +385,16 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {result?.status === "revote" ? (
+              {coffeeBreak ? (
+                <>
+                  <p className="text-sm text-zinc-400">
+                    Pause café : la session va être sauvegardée.
+                  </p>
+                  <Button type="button" onClick={saveCoffeeBreak}>
+                    Sauvegarder et quitter
+                  </Button>
+                </>
+              ) : result?.status === "revote" ? (
                 <>
                   <p className="text-sm text-zinc-400">Pas de consensus.</p>
                   <Button type="button" onClick={newTour}>

@@ -29,6 +29,15 @@ jobs:
       - name: Tests and coverage
         run: npm run test:coverage
 
+      - name: Generate documentation
+        run: npx typedoc --entryPointStrategy expand lib --out site --tsconfig tsconfig.typedoc.json
+
+      - name: Upload documentation site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site
+          path: site/
+
       - name: Upload coverage report
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

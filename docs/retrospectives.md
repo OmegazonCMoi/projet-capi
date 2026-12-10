@@ -1,0 +1,28 @@
+# Rétrospective
+
+## Partie A : rétrospective de sprint (séance 3, une demi-page)
+
+### Faits
+
+| US prévues            | US terminées                                       | Points prévus | Points réalisés (vélocité) |
+| --------------------- | -------------------------------------------------- | ------------- | -------------------------- |
+| US-01a, US-01b, US-05 | US-01a, US-01b, US-02, US-03, US-04, US-05, US-06a | 10            | 19                         |
+
+### Start / Stop / Continue
+
+Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
+
+| Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
+| ------------------------- | ----------------------- | ---------------------------- |
+| US-06b                    |                         |                              |
+
+### Actions pour le sprint suivant (2 maximum)
+
+| #   | Action concrète et vérifiable           | Comment saura-t-on qu'elle a été faite ? |
+| --- | --------------------------------------- | ---------------------------------------- |
+| 1   | Réaliser la US-06b (sauvegarde session) | Une fois commit sur GitHub               |
+| 2   | Fix les issues ouvertes                 | Une fois l'issue fermée                  |
+
+### CI avec son étape de documentation
+
+[https://github.com/OmegazonCMoi/projet-capi/actions/runs/46457003881](https://github.com/OmegazonCMoi/projet-capi/actions/runs/46457003881)

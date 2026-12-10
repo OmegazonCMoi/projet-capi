@@ -66,6 +66,13 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : `npm test -- tests/rule.test.ts`.
 - **Changé / rejeté** : entrée `majority` dans `RULES` (> 50 %). `strict` / `median` inchangés ; sélecteur via `RULE_NAMES`.
 
+### 2026-11-30 — Export avec règle + session café
+
+- **Demande** : export JSON final avec estimations et règle choisie ; pause café (sauvegarde) et reprise depuis le menu.
+- **Résultat** : accepté.
+- **Vérifié** : lecture du flux UI (export, café, reprise) ; `tsc --noEmit`.
+- **Changé / rejeté** : `buildEstimatedBacklog` inclut `regle` ; `lib/session.ts` (détection café, snapshot, parse) branché dans `page.tsx`. Pas d’autre persistance serveur.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :
