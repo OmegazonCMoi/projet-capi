@@ -104,6 +104,13 @@ Instructions agent versionnées : `AGENTS.md`
   2. Règle imposée par défaut : la partie ne démarre plus automatiquement, bouton « Commencer la partie » ; backlog chargé affiché ; règle affichée pendant la partie.
   3. Clavier : focus placé sur le titre de la fonctionnalité, les cartes ou les résultats à chaque étape (`lib/use-focus-on-mount.ts`) ; focus rendu au champ après « Ajouter » ; label « Joueur » relié au champ.
 
+### 2026-12-10 — Historique des tours
+
+- **Demande** : conserver et exporter les votes de chaque tour.
+- **Résultat** : accepté.
+- **Vérifié** : tests `addTour`, export avec `tours`, sauvegarde/reprise avec historique, ancienne sauvegarde sans historique, historique invalide refusé ; `tsc --noEmit`, `eslint`, build.
+- **Changé / rejeté** : `addTour` + types `Tour` / `Historique` dans `lib/backlog.ts` ; chaque fonctionnalité exportée a un champ `tours` (`[{ tour, votes: [{ joueur, vote }] }]`). Historique aussi sauvegardé à la pause café et restauré à la reprise (absent = vide, pour les anciennes sauvegardes). Pas d'affichage de l'historique dans l'interface.
+
 ## Bilan (séance 4)
 
 - Nombre d'entrées / rejetées ou corrigées :

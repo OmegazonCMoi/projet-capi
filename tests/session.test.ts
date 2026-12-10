@@ -5,6 +5,22 @@ import {
   parseSessionSnapshot,
 } from "../lib/session";
 
+const HISTORIQUE = {
+  F1: [
+    { tour: 1, votes: [{ joueur: "Alice", vote: "3" }, { joueur: "Bob", vote: "8" }] },
+    { tour: 2, votes: [{ joueur: "Alice", vote: "5" }, { joueur: "Bob", vote: "5" }] },
+  ],
+};
+
+const valide = {
+  joueurs: ["Alice", "Bob"],
+  regle: "strict",
+  backlog: { projet: "Demo", fonctionnalites: [{ id: "F1", titre: "A" }] },
+  estimations: {},
+  historique: {},
+  fonctionnaliteCouranteId: "F1",
+};
+
 describe("Carte café et sauvegarde de session", () => {
   it("test_CA_06b_1_tous_cafe_detecte", () => {
     expect(isAllCoffee(["☕", "☕", "☕"])).toBe(true);
@@ -29,6 +45,7 @@ describe("Carte café et sauvegarde de session", () => {
         ],
       },
       estimations: { F1: "5" },
+      historique: HISTORIQUE,
       fonctionnaliteCouranteId: "F2",
     });
 
@@ -44,6 +61,7 @@ describe("Carte café et sauvegarde de session", () => {
         ],
       },
       estimations: { F1: "5" },
+      historique: HISTORIQUE,
       fonctionnaliteCouranteId: "F2",
     });
   });
@@ -60,6 +78,7 @@ describe("Carte café et sauvegarde de session", () => {
         ],
       },
       estimations: { F1: "3" },
+      historique: HISTORIQUE,
       fonctionnaliteCouranteId: "F2",
     });
 
@@ -71,15 +90,14 @@ describe("Carte café et sauvegarde de session", () => {
     expect(restored.fonctionnaliteCouranteId).toBe("F2");
     expect(restored.backlog.projet).toBe("Demo");
     expect(restored.backlog.fonctionnalites).toHaveLength(2);
+    expect(restored.historique).toEqual(HISTORIQUE);
   });
 
-  const valide = {
-    joueurs: ["Alice", "Bob"],
-    regle: "strict",
-    backlog: { projet: "Demo", fonctionnalites: [{ id: "F1", titre: "A" }] },
-    estimations: {},
-    fonctionnaliteCouranteId: "F1",
-  };
+  it("test_CA_06b_1_ancienne_sauvegarde_sans_historique", () => {
+    const ancienne: Partial<typeof valide> = { ...valide };
+    delete ancienne.historique;
+    expect(parseSessionSnapshot(JSON.stringify(ancienne)).historique).toEqual({});
+  });
 
   // Refus "propre" = message d'erreur lisible, jamais un TypeError interne.
   it.each([
@@ -94,6 +112,9 @@ describe("Carte café et sauvegarde de session", () => {
     ["fonctionnalité nulle", { ...valide, backlog: { projet: "Demo", fonctionnalites: [null] } }],
     ["estimations en tableau", { ...valide, estimations: ["5"] }],
     ["fonctionnalité courante non textuelle", { ...valide, fonctionnaliteCouranteId: 1 }],
+    ["historique en tableau", { ...valide, historique: [] }],
+    ["tour sans votes", { ...valide, historique: { F1: [{ tour: 1 }] } }],
+    ["vote non textuel", { ...valide, historique: { F1: [{ tour: 1, votes: [{ joueur: "Alice", vote: 5 }] }] } }],
   ])("test_CA_06b_1_sauvegarde_invalide_refusee (%s)", (_, data) => {
     const raw = typeof data === "string" ? data : JSON.stringify(data);
     expect(() => parseSessionSnapshot(raw)).toThrow(/^Sauvegarde invalide/);

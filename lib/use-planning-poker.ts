@@ -1,8 +1,10 @@
 import { useState } from "react";
 import {
+  addTour,
   buildEstimatedBacklog,
   parseBacklog,
   type Backlog,
+  type Historique,
 } from "@/lib/backlog";
 import { downloadJson, slugify } from "@/lib/download";
 import { evaluateVotes, type Rule } from "@/lib/rules";
@@ -34,6 +36,7 @@ export function usePlanningPoker() {
   const [rule, setRule] = useState<Rule>("median");
   const [tour, setTour] = useState(1);
   const [estimates, setEstimates] = useState<Record<string, string>>({});
+  const [history, setHistory] = useState<Historique>({});
   const [started, setStarted] = useState(false);
 
   const canStart = players.length >= MIN_PLAYERS && backlog !== null;
@@ -76,6 +79,7 @@ export function usePlanningPoker() {
       setFeatureIndex(0);
       setRound(null);
       setEstimates({});
+      setHistory({});
     } catch (err) {
       setBacklog(null);
       setError(errorMessage(err, "Impossible de charger le backlog."));
@@ -96,6 +100,7 @@ export function usePlanningPoker() {
       setRule(snap.regle);
       setBacklog(snap.backlog);
       setEstimates(snap.estimations);
+      setHistory(snap.historique);
       setFeatureIndex(idx >= 0 ? idx : 0);
       setRound(null);
       setTour(1);
@@ -116,6 +121,7 @@ export function usePlanningPoker() {
   }
 
   function newTour() {
+    setHistory(withCurrentTour());
     setTour(tour + 1);
     setRound(createRound(players.length));
   }
@@ -131,10 +137,17 @@ export function usePlanningPoker() {
     return { ...estimates, [feature.id]: result.value };
   }
 
+  /** Historique incluant le tour révélé en cours (pas encore enregistré). */
+  function withCurrentTour() {
+    if (!feature || !revealedVotes) return history;
+    return addTour(history, feature.id, tour, players, revealedVotes);
+  }
+
   function nextFeature() {
     if (!backlog) return;
     const next = featureIndex + 1;
     setEstimates(withCurrentEstimate());
+    setHistory(withCurrentTour());
     if (next >= backlog.fonctionnalites.length) {
       setRound(null);
       return;
@@ -148,7 +161,12 @@ export function usePlanningPoker() {
     if (!backlog) return;
     downloadJson(
       `${slugify(backlog.projet)}-estime.json`,
-      buildEstimatedBacklog(backlog, withCurrentEstimate(), rule),
+      buildEstimatedBacklog(
+        backlog,
+        withCurrentEstimate(),
+        rule,
+        withCurrentTour(),
+      ),
     );
   }
 
@@ -162,6 +180,7 @@ export function usePlanningPoker() {
         regle: rule,
         backlog,
         estimations: estimates,
+        historique: withCurrentTour(),
         fonctionnaliteCouranteId: feature.id,
       }),
     );
@@ -169,6 +188,7 @@ export function usePlanningPoker() {
     setBacklog(null);
     setRound(null);
     setEstimates({});
+    setHistory({});
     setFeatureIndex(0);
     setTour(1);
     setError("");
