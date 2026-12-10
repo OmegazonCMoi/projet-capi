@@ -42,8 +42,18 @@ La sauvegarde café est téléchargée quand tous les joueurs votent ☕ ; on la
   "regle": "median",
   "fonctionnalites": [
     {
-      "id": "F1", "titre": "Ajouter un animal", "estimation": "5",
-      "tours": [{ "tour": 1, "votes": [{ "joueur": "Alice", "vote": "3" }, { "joueur": "Bob", "vote": "5" }] }]
+      "id": "F1",
+      "titre": "Ajouter un animal",
+      "estimation": "5",
+      "tours": [
+        {
+          "tour": 1,
+          "votes": [
+            { "joueur": "Alice", "vote": "5" },
+            { "joueur": "Bob", "vote": "5" }
+          ]
+        }
+      ]
     }
   ]
 }
@@ -53,9 +63,27 @@ La sauvegarde café est téléchargée quand tous les joueurs votent ☕ ; on la
 {
   "joueurs": ["Alice", "Bob"],
   "regle": "median",
-  "backlog": { "projet": "Mon projet", "fonctionnalites": [{ "id": "F1", "titre": "Ajouter un animal" }] },
-  "estimations": { "F1": "5" },
-  "historique": { "F1": [{ "tour": 1, "votes": [{ "joueur": "Alice", "vote": "☕" }, { "joueur": "Bob", "vote": "☕" }] }] },
+  "backlog": {
+    "projet": "Mon projet",
+    "fonctionnalites": [
+      {
+        "id": "F1",
+        "titre": "Ajouter un animal"
+      }
+    ]
+  },
+  "estimations": {},
+  "historique": {
+    "F1": [
+      {
+        "tour": 1,
+        "votes": [
+          { "joueur": "Alice", "vote": "☕" },
+          { "joueur": "Bob", "vote": "☕" }
+        ]
+      }
+    ]
+  },
   "fonctionnaliteCouranteId": "F1"
 }
 ```
