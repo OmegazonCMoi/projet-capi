@@ -47,6 +47,9 @@ Le plus utile a été la programmation par paires qui nous a permis de nous conc
 
 ### 3. L'IA
 
-- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) :
-- Nombre de propositions rejetées ou corrigées :
+- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) : 
+  - Gain de temps sur l'implémentation d'une interface moderne
+  - Perte de temps sur la mise à jour de Next.js
+- Nombre de propositions rejetées ou corrigées : 4
 - Ce que nous ferions différemment :
+  - Donner plus de contexte à l'IA avant de lui attribuer des missions
