@@ -132,6 +132,6 @@ Note : les co-authors Git ont été bloqués de mon côté (config), mais ils on
 
 ## Bilan (séance 4)
 
-- Nombre d'entrées / rejetées ou corrigées :
-- Temps gagné grâce à l'IA :
-- Temps perdu à cause de l'IA :
+- Nombre d'entrées / rejetées ou corrigées : 16 entrées - 4 rejetées / modifiées
+- Temps gagné grâce à l'IA : ~6h
+- Temps perdu à cause de l'IA : ~2h
