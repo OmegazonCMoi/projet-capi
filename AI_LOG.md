@@ -4,27 +4,32 @@ Une entrée par tâche. Quatre points seulement — l'historique Git donne le re
 
 | Outil | Modèle | Mode |
 |---|---|---|
-| Cursor | Composer | agent |
+| Cursor | Composer 2.5 | agent |
+| Claude Code | Opus 5.5 | agent |
+| ChatGPT | GPT-6.2 | chat |
 
 Instructions agent versionnées : `AGENTS.md`
 
+Note : ce journal a été prérempli par Claude, puis complété et validé par nous.  
+Note : les co-authors Git ont été bloqués de mon côté (config), mais ils ont bien été utilisés sur certains commits.
+
 ## Entrées
 
-### 2026-11-02 — Interface joueurs (style Uber)
+### 2026-11-02 — Interface joueurs (style Uber) (US-01a)
 
 - **Demande** : interface simple style Uber pour ajouter des joueurs et saisir leur nom.
 - **Résultat** : modifié (UI reprise ensuite).
 - **Vérifié** : lecture de la page / styles / R1 ; pas de test UI.
 - **Changé / rejeté** : formulaire + liste en état local ; thème noir/vert. Pas de votes ni persistance.
 
-### 2026-11-02 — Refonte UI puis Minimalist Components
+### 2026-11-02 — Refonte UI puis Minimalist Components (US-01a)
 
 - **Demande** : UI jugée horrible → refaire, puis s'aligner sur https://minimalist-components.vercel.app/
 - **Résultat** : modifié (tailles ajustées après coup : trop gros → trop petit → `md`).
 - **Vérifié** : docs CLI Minimalist ; build.
 - **Changé / rejeté** : kit Button/Input ; style Uber custom abandonné ; centrage vertical gardé.
 
-### 2026-11-02 — Chargement backlog JSON
+### 2026-11-02 — Chargement backlog JSON (US-01b)
 
 - **Demande** : charger un backlog `{ projet, fonctionnalites: [{ id, titre }] }` avec erreurs claires (fichier absent, JSON invalide, backlog vide).
 - **Résultat** : accepté.
@@ -38,14 +43,14 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : lecture UI et test en local ; pas de test.
 - **Changé / rejeté** : `lib/vote.ts` + section vote dans `page.tsx`. Pas de règles de validation, export ni café.
 
-### 2026-11-05 — UI session (badges + cartes)
+### 2026-11-05 — UI session (badges + cartes) (US-05)
 
 - **Demande** : cacher le setup une fois prêt ; badges pastel en ligne ; vraies cartes de jeu.
 - **Résultat** : accepté.
 - **Vérifié** : lecture UI ; pas de test visuel.
 - **Changé / rejeté** : setup masqué si `ready` ; pastels stables par nom ; `PlayingCard` CSS. Pas de lib externe.
 
-### 2026-11-19 — Moteur de règles + branchement (US-06, US-07)
+### 2026-11-19 — Moteur de règles + branchement (US-02, US-03, US-04)
 
 - **Demande** : implémenter `evaluateVotes` avec `tests/rule.test.ts` comme spécification, puis le brancher après la révélation (validée ou nouveau tour, 1er tour à l'unanimité).
 - **Résultat** : accepté.
@@ -56,17 +61,17 @@ Instructions agent versionnées : `AGENTS.md`
 
 - **Demande** : télécharger le backlog estimé en JSON en fin de partie.
 - **Résultat** : accepté.
-- **Vérifié** : `tests/backlog.test.ts` ; `tsc --noEmit`.
+- **Vérifié** : `tests/backlog.test.ts`
 - **Changé / rejeté** : `buildEstimatedBacklog` + bouton fin de partie. Pas de sauvegarde café / reprise.
 
-### 2026-11-29 — Règle majorité absolue
+### 2026-11-29 — Règle majorité absolue (US-03)
 
 - **Demande** : ajouter une 3e règle « majorité absolue ».
 - **Résultat** : accepté.
-- **Vérifié** : `npm test -- tests/rule.test.ts`.
+- **Vérifié** : `tests/rule.test.ts`.
 - **Changé / rejeté** : entrée `majority` dans `RULES` (> 50 %). `strict` / `median` inchangés ; sélecteur via `RULE_NAMES`.
 
-### 2026-11-30 — Export avec règle + session café
+### 2026-11-30 — Export avec règle + session café (US-06a, US-06b)
 
 - **Demande** : export JSON final avec estimations et règle choisie ; pause café (sauvegarde) et reprise depuis le menu.
 - **Résultat** : accepté.
@@ -87,14 +92,14 @@ Instructions agent versionnées : `AGENTS.md`
 - **Vérifié** : tests existants, `tsc --noEmit`, `eslint`, build ; CI de la PR #11.
 - **Changé / rejeté** : `page.tsx` 430 → 70 lignes ; état et actions dans le hook `lib/use-planning-poker.ts` ; composants `SetupPanel`, `PlayerBadges`, `VotingCards` / `RoundResults`, `PlayingCard` ; `downloadJson` + `slugify` dans `lib/download.ts`. Markup et classes inchangés.
 
-### 2026-12-10 — Minimum 2 joueurs
+### 2026-12-10 — Minimum 2 joueurs (US-01a)
 
 - **Demande** : empêcher de lancer une partie avec un seul joueur.
 - **Résultat** : accepté.
 - **Vérifié** : `tsc --noEmit`, `eslint`, tests existants.
 - **Changé / rejeté** : constante `MIN_PLAYERS = 2` dans `lib/vote.ts` ; la partie ne démarre (`ready`) qu'à partir de 2 joueurs ; message « Au moins 2 joueurs pour lancer la partie. » dans l'écran de configuration.
 
-### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier)
+### 2026-12-10 — Audit interface et éthique (votes cachés, choix orientés, clavier) (US-01a, US-03, US-05)
 
 - **Demande** : vérifier que les votes sont cachés avant révélation, qu'aucun choix n'est orienté et que le jeu est utilisable au clavier ; corriger les points 1, 2 et 3 de l'audit.
 - **Résultat** : modifié (audit complet proposé, seuls 3 correctifs retenus ; « Valider mon vote » et « Revoter » en pause café écartés).
@@ -110,6 +115,20 @@ Instructions agent versionnées : `AGENTS.md`
 - **Résultat** : accepté.
 - **Vérifié** : tests `addTour`, export avec `tours`, sauvegarde/reprise avec historique, ancienne sauvegarde sans historique, historique invalide refusé ; `tsc --noEmit`, `eslint`, build.
 - **Changé / rejeté** : `addTour` + types `Tour` / `Historique` dans `lib/backlog.ts` ; chaque fonctionnalité exportée a un champ `tours` (`[{ tour, votes: [{ joueur, vote }] }]`). Historique aussi sauvegardé à la pause café et restauré à la reprise (absent = vide, pour les anciennes sauvegardes). Pas d'affichage de l'historique dans l'interface.
+
+### 2026-12-10 — `ci` : sécurisation du workflow GitHub Pages
+
+- **Demande** : réduire les permissions du workflow et figer les dépendances d'actions.
+- **Résultat** : workflow mis à jour.
+- **Vérifié** : inspection du diff Git ; aucune exécution CI attribuée à cette modification dans le journal.
+- **Changé / rejeté** : suppression de la permission `actions: write` ; actions `upload-pages-artifact` et `deploy-pages` référencées par SHA plutôt que par tag.
+
+### 2026-12-10 — `chore(exemples)` : trois backlogs d'exemple
+
+- **Demande** : disposer de trois fichiers JSON d'exemple pour une association animalière (backlog brut, backlog estimé, session sauvegardée).
+- **Résultat** : accepté.
+- **Vérifié** : inspection des fichiers dans `exemples/` ; pas de test applicatif dédié.
+- **Changé / rejeté** : `association-animaliere.json`, `association-animaliere-estime.json`, `association-animaliere-session.json`. Pas d'autres jeux d'exemples.
 
 ## Bilan (séance 4)
 
